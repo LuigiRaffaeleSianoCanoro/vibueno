@@ -45,6 +45,25 @@ Production/preview (after deploy exists):
 node scripts/smoke-vibueno.mjs --base https://<pages-host> --sha "<merge-sha>"
 ```
 
+## UI Unslop QA gate (10 rules)
+
+Mandatory for every UI change (baseline: **ui-unslop-rules**). Confirm each rule against the changed screens before claiming "listo".
+
+| # | Rule | Shell (current) |
+|---|------|-----------------|
+| 1 | No colored left borders on cards or list rows | N/A |
+| 2 | Delete extra explanatory text under titles/fields | Pass |
+| 3 | Never nest modals (one modal layer max) | N/A |
+| 4 | Write plain, direct functional copy (no internal IDs, dev jargon, or poetic filler) | Pass — enforced by `tests/shell_unslop.test.mjs` |
+| 5 | Critique it, then delete decorative clutter/noise | Pass |
+| 6 | Badges are for exceptions only | Pass (decorative `.pill` removed) |
+| 7 | No layout shift (pickers/popovers float over content) | N/A |
+| 8 | Make the full row clickable (hover + quiet chevron instead of View buttons) | N/A |
+| 9 | Study real apps (follow established spatial conventions) | N/A |
+| 10 | Use one skeleton faithful to the real layout | N/A |
+
+When a rule applies to new UI, it must pass review; add or extend tests when a violation can regress automatically.
+
 ## Drive (manual / Playwright)
 
 1. Open `/` — expect `data-testid="vibueno-shell"` and title **Vibueno**.
