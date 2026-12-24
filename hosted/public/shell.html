@@ -16,7 +16,6 @@
     <style>
       :root {
         --vb-paper: #f4f1ea;
-        --vb-surface: #fffdf8;
         --vb-ink: #1a1916;
         --vb-sage: #1f5c4a;
         --vb-muted: #5c574f;
@@ -29,6 +28,9 @@
       body {
         margin: 0;
         min-height: 100dvh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
         background: var(--vb-paper);
         color: var(--vb-ink);
         font-family: var(--font-ui);
@@ -38,70 +40,29 @@
       main {
         max-width: 28rem;
         margin: 0 auto;
-        padding: 3.5rem 1.5rem 4rem;
+        padding: 2rem 1.5rem;
         text-align: center;
       }
       h1.logo {
-        margin: 0;
+        margin: 0 0 0.75rem;
         font-family: var(--font-display);
-        font-size: 2.75rem;
+        font-size: clamp(2.25rem, 8vw, 2.75rem);
         font-weight: 400;
         letter-spacing: -0.02em;
         color: var(--vb-sage);
       }
-      .tagline {
-        margin: 0.75rem 0 2rem;
-        color: var(--vb-muted);
-        font-size: 0.95rem;
-      }
-      .card {
-        background: var(--vb-surface);
-        border: 1px solid #e8e3d9;
-        border-radius: 0.75rem;
-        padding: 1.35rem 1.25rem;
-        text-align: left;
-        box-shadow: 0 1px 0 rgba(26, 25, 22, 0.04);
-      }
-      .card h2 {
-        margin: 0 0 0.45rem;
-        font-family: var(--font-display);
-        font-size: 1.35rem;
-        font-weight: 400;
-        color: var(--vb-ink);
-      }
-      .card p {
+      p.status {
         margin: 0;
-        font-size: 0.9rem;
         color: var(--vb-muted);
+        font-size: 1rem;
         line-height: 1.5;
-      }
-      .pill {
-        display: inline-block;
-        margin-top: 1rem;
-        padding: 0.3rem 0.65rem;
-        border-radius: 999px;
-        font-size: 0.72rem;
-        font-weight: 500;
-        background: var(--vb-paper);
-        color: var(--vb-sage);
-        border: 1px solid #e0dbd1;
       }
     </style>
   </head>
   <body>
     <main data-testid="vibueno-shell">
       <h1 class="logo">Vibueno</h1>
-      <p class="tagline">
-        White-label para agencias: aprobación, planning con IA y programación en Buffer — próximamente en tu dominio.
-      </p>
-      <section class="card" aria-label="Estado del foundation">
-        <h2>Foundation (FAB-190)</h2>
-        <p>
-          Shell placeholder, <code>/api/version</code> con SHA de build, CI y skill de verificación. Las features de producto
-          llegan en PRs siguientes.
-        </p>
-        <span class="pill">PWA · multi-tenant · sin login aún</span>
-      </section>
+      <p class="status">Aprobación de contenido para agencias.</p>
     </main>
   </body>
 </html>

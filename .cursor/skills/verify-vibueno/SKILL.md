@@ -45,6 +45,25 @@ Production/preview (after deploy exists):
 node scripts/smoke-vibueno.mjs --base https://<pages-host> --sha "<merge-sha>"
 ```
 
+## UI Unslop QA gate (10 rules)
+
+Mandatory for every UI change (baseline: **ui-unslop-rules**). Confirm each rule against the changed screens before claiming "listo".
+
+| # | Rule | Shell (current) |
+|---|------|-----------------|
+| 1 | No colored left border accents | N/A |
+| 2 | Delete extra text | Pass |
+| 3 | Modals only when necessary | N/A |
+| 4 | Plain copy (no internal IDs, dev jargon, marketing filler) | Pass — enforced by `tests/shell_unslop.test.mjs` |
+| 5 | Remove decoration that does not help a user task | Pass |
+| 6 | Badges only for exceptions | N/A (no badges) |
+| 7 | Pickers: default, not novelty | N/A |
+| 8 | Lists/tables: calm density | N/A |
+| 9 | Checkout: no surprise steps | N/A |
+| 10 | Skeletons match real layout | N/A |
+
+When a rule applies to new UI, it must pass review; add or extend tests when a violation can regress automatically.
+
 ## Drive (manual / Playwright)
 
 1. Open `/` — expect `data-testid="vibueno-shell"` and title **Vibueno**.

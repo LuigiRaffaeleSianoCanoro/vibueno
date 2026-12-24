@@ -28,6 +28,7 @@ Multi-tenant white-label SaaS foundation (content approval, AI planning via Verc
 | Adversarial reviewers use Opus + Astra (not the author model) | `.cursor/rules/pstack-models.mdc` → `interrogate reviewers` |
 | Evidence before "listo" | `.cursor/skills/verify-vibueno/SKILL.md` + `vibueno-feature-map.yaml` |
 | Post-deploy read-only smoke | `scripts/smoke-vibueno.mjs` |
+| UI obeys **ui-unslop-rules** (10-rule baseline) on every UI PR | `tests/shell_unslop.test.mjs` (shell regression); manual gate in `.cursor/skills/verify-vibueno/SKILL.md` |
 | New interactive UI uses Vercel UI SDK (`@ui-sdk/*`) with brand theme | Convention documented in `docs/decisions.md` (applied when UI ships) |
 | Agents do not write production DBs from this repo until creds are scoped | Wrangler D1/KV bindings are configured but Worker code does not query them yet; no migrations from CI |
 
