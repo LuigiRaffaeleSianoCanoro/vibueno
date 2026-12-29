@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1280" role="img" aria-label="Cena nocturna en Costa Blu">
+  <rect width="720" height="1280" fill="#1c2a38"/>
+  <circle cx="540" cy="220" r="46" fill="#f0e2b8"/>
+  <rect y="520" width="720" height="220" fill="#243e52"/>
+  <rect y="740" width="720" height="540" fill="#6d5138"/>
+  <g fill="#f3d48a">
+    <circle cx="120" cy="300" r="5"/><circle cx="220" cy="280" r="5"/><circle cx="320" cy="310" r="5"/>
+    <circle cx="420" cy="270" r="5"/><circle cx="500" cy="320" r="5"/>
+  </g>
+  <rect x="90" y="700" width="240" height="16" fill="#d8c09a"/>
+  <rect x="400" y="710" width="220" height="16" fill="#d8c09a"/>
+  <text x="48" y="1180" fill="#f7f1e6" font-family="Georgia, serif" font-size="42">Cena frente al mar</text>
+</svg>

@@ -2,6 +2,7 @@ node_modules/
 hosted/node_modules/
 hosted/bundled-templates.mjs
 hosted/public/_worker.js
+hosted/public/approval-app.js
 hosted/.wrangler/
 .wrangler/
 dist/

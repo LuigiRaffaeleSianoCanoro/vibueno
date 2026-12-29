@@ -69,6 +69,19 @@ await esbuild.build({
   logLevel: 'info',
 });
 
+const clientOutDir = outRoot === here ? resolve(here, 'public') : resolve(outRoot, 'public');
+await mkdir(clientOutDir, { recursive: true });
+await esbuild.build({
+  entryPoints: [resolve(here, 'client/approval-app.js')],
+  bundle: true,
+  format: 'esm',
+  platform: 'browser',
+  target: 'es2022',
+  outfile: resolve(clientOutDir, 'approval-app.js'),
+  absWorkingDir: here,
+  logLevel: 'info',
+});
+
 console.log(
   `built ${resolve(outRoot, 'public/_worker.js')} (sha ${version.sha}, templates: ${Object.keys(templates).join(', ')})`,
 );

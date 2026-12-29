@@ -8,6 +8,17 @@ export const ROUTE_TEMPLATES = {
     paths: ['/', '/shell', '/shell.html'],
     marker: 'vibueno-shell',
   },
+  approval: {
+    file: 'approval.html',
+    paths: ['/approval'],
+    marker: 'vibueno-approval',
+  },
+  review: {
+    file: 'review.html',
+    paths: ['/review/costa-blu-demo'],
+    prefix: '/review/',
+    marker: 'vibueno-review',
+  },
 };
 
 /** Smoke markers (data-testid) per logical route — every manifest route must have one. */
@@ -26,8 +37,11 @@ export function allTemplateNames() {
 }
 
 export function templateNameForPath(pathname) {
-  for (const [name, { paths }] of Object.entries(ROUTE_TEMPLATES)) {
-    if (paths.includes(pathname)) return name;
+  for (const [name, cfg] of Object.entries(ROUTE_TEMPLATES)) {
+    if (cfg.paths.includes(pathname)) return name;
+    if (cfg.prefix && pathname.startsWith(cfg.prefix) && pathname.length > cfg.prefix.length) {
+      return name;
+    }
   }
   return null;
 }

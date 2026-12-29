@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#1F5C4A" />
+    <meta name="description" content="Vibueno — revisión del cliente" />
+    <title>Revisión · Vibueno</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/approval.css" />
+  </head>
+  <body>
+    <div class="app" data-testid="vibueno-review" data-view="client" hidden>
+      <header class="topbar">
+        <p class="logo" data-agency-name>Agencia Norte</p>
+        <p class="client-brand" data-brand-name></p>
+      </header>
+
+      <section class="invalid-link" data-invalid hidden>
+        <h1>Link no válido</h1>
+      </section>
+
+      <div class="mobile-tabs" data-mobile-tabs>
+        <button type="button" class="tab is-active" data-mobile-tab="queue">Por revisar</button>
+        <button type="button" class="tab" data-mobile-tab="history">Historial</button>
+      </div>
+
+      <main class="layout" data-review-main>
+        <aside class="queue-col" data-pane="queue">
+          <div class="queue-head">
+            <h1>Para revisar</h1>
+            <p class="queue-count" data-testid="queue-count">0</p>
+          </div>
+          <div class="queue-list" data-queue data-testid="queue-list"></div>
+          <div class="queue-head decided-head">
+            <h2>Revisados</h2>
+          </div>
+          <div class="queue-list" data-decided data-testid="decided-list"></div>
+        </aside>
+
+        <section class="canvas-col" data-pane="canvas">
+          <div class="canvas" data-canvas data-testid="post-canvas"></div>
+          <div class="actions" data-actions>
+            <button type="button" class="btn" data-action="notes" data-testid="notes-btn">Notas</button>
+            <button type="button" class="btn btn-reject" data-action="reject" data-testid="reject-btn">Rechazar</button>
+            <button type="button" class="btn btn-approve" data-action="approve" data-testid="approve-btn">Aprobar</button>
+          </div>
+        </section>
+
+        <aside class="history-col" data-pane="history">
+          <h2>Historial de decisiones</h2>
+          <ol class="timeline" data-history data-testid="decision-log"></ol>
+        </aside>
+      </main>
+    </div>
+
+    <ui-dialog id="reject-dialog">
+      <ui-dialog-backdrop class="dialog-backdrop" hidden></ui-dialog-backdrop>
+      <ui-dialog-content class="dialog-sheet" hidden>
+        <ui-dialog-title>Rechazar este post</ui-dialog-title>
+        <ui-dialog-description>El comentario es obligatorio.</ui-dialog-description>
+        <ui-field>
+          <ui-field-label class="sr-only">Comentario</ui-field-label>
+          <ui-textarea>
+            <textarea data-testid="reject-comment" rows="4"></textarea>
+          </ui-textarea>
+        </ui-field>
+        <div class="dialog-actions">
+          <ui-dialog-close>
+            <button type="button" class="btn">Cancelar</button>
+          </ui-dialog-close>
+          <button type="button" class="btn btn-reject-solid" data-confirm-reject data-testid="confirm-reject" disabled>
+            Rechazar
+          </button>
+        </div>
+      </ui-dialog-content>
+    </ui-dialog>
+
+    <ui-dialog id="notes-dialog">
+      <ui-dialog-backdrop class="dialog-backdrop" hidden></ui-dialog-backdrop>
+      <ui-dialog-content class="dialog-sheet notes-sheet" hidden>
+        <ui-dialog-title>Notas</ui-dialog-title>
+        <div class="notes-body" data-notes-body></div>
+        <div class="dialog-actions">
+          <ui-dialog-close>
+            <button type="button" class="btn">Cerrar</button>
+          </ui-dialog-close>
+        </div>
+      </ui-dialog-content>
+    </ui-dialog>
+
+    <script type="module" src="/approval-app.js"></script>
+  </body>
+</html>

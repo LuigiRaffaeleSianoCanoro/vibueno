@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 900" role="img" aria-label="Taller de cerámica de Estudio Luma">
+  <rect width="720" height="900" fill="#e7d3c0"/>
+  <rect y="560" width="720" height="340" fill="#b08968"/>
+  <ellipse cx="220" cy="520" rx="90" ry="40" fill="#c46a4a"/>
+  <ellipse cx="380" cy="540" rx="70" ry="34" fill="#d9a07a"/>
+  <ellipse cx="520" cy="510" rx="80" ry="36" fill="#8f4e38"/>
+  <rect x="80" y="80" width="560" height="280" fill="#f4ece2"/>
+  <text x="110" y="180" fill="#1a1916" font-family="Georgia, serif" font-size="42">Estudio Luma</text>
+  <text x="110" y="240" fill="#5c574f" font-family="Inter, sans-serif" font-size="24">Taller de cerámica</text>
+</svg>

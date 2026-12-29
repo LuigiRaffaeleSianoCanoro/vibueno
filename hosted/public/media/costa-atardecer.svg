@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" role="img" aria-label="Atardecer sobre la terraza de Costa Blu">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f2c48d"/>
+      <stop offset="1" stop-color="#6d93a8"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="640" fill="url(#g)"/>
+  <circle cx="700" cy="180" r="70" fill="#f7d7a0"/>
+  <rect y="300" width="960" height="160" fill="#3f6d84"/>
+  <rect y="450" width="960" height="190" fill="#b08960"/>
+  <rect x="80" y="430" width="280" height="14" fill="#e8d3b4"/>
+  <rect x="100" y="444" width="16" height="70" fill="#7a5a3c"/>
+  <rect x="324" y="444" width="16" height="70" fill="#7a5a3c"/>
+  <rect x="520" y="200" width="22" height="260" fill="#efe4d2"/>
+  <rect x="860" y="200" width="22" height="260" fill="#efe4d2"/>
+  <rect x="520" y="200" width="362" height="16" fill="#e6d8c2"/>
+  <text x="48" y="80" fill="#2b241c" font-family="Georgia, serif" font-size="40">Costa Blu</text>
+</svg>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" role="img" aria-label="Costa Blu bajo lluvia">
+  <rect width="960" height="640" fill="#6d7c86"/>
+  <rect y="340" width="960" height="300" fill="#4d6270"/>
+  <g stroke="#d5dee4" stroke-width="3" opacity=".7">
+    <path d="M80 40 L50 140"/><path d="M180 20 L150 130"/><path d="M280 50 L250 160"/>
+    <path d="M400 10 L370 120"/><path d="M520 40 L490 150"/><path d="M680 20 L650 140"/>
+    <path d="M820 50 L790 160"/><path d="M900 10 L870 120"/>
+  </g>
+  <text x="48" y="560" fill="#f4f1ea" font-family="Georgia, serif" font-size="40">Costa Blu</text>
+</svg>
