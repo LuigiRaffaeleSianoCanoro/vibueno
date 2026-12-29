@@ -219,7 +219,7 @@ function mediaImg(post) {
   return img;
 }
 
-function renderPhone(post, brand) {
+function renderPhone(post, _brand) {
   const phone = document.createElement('div');
   phone.className = 'phone';
   phone.dataset.testid = 'phone-preview';
@@ -243,29 +243,39 @@ function renderPhone(post, brand) {
   screen.append(top, mediaImg(post), copy);
   phone.append(screen);
   bindSwipe(phone);
-  const caption = document.createElement('p');
-  caption.className = 'queue-meta';
-  caption.textContent = `${brand?.name || ''} · ${NETWORK_LABEL[post.network]}`;
   const wrap = document.createElement('div');
-  wrap.append(phone, caption);
+  wrap.append(phone, metaRow(post));
   wrap.append(canvasTools());
   return wrap;
 }
 
-function canvasTools() {
-  const tools = document.createElement('div');
-  tools.className = 'canvas-tools';
+function viewPostsButton() {
   const back = document.createElement('button');
   back.type = 'button';
   back.className = 'btn mobile-only';
   back.dataset.testid = 'back-to-queue';
-  back.textContent = 'Para revisar';
+  back.textContent = `Ver posts (${queuePosts().length})`;
   back.addEventListener('click', () => {
     mobilePane = 'queue';
     editing = false;
     render();
   });
-  tools.append(back);
+  return back;
+}
+
+function metaRow(post) {
+  const row = document.createElement('div');
+  row.className = 'canvas-meta';
+  const caption = document.createElement('p');
+  caption.className = 'queue-meta';
+  caption.textContent = `${NETWORK_LABEL[post.network] || post.network} · ${formatWhen(post.scheduledAt)}`;
+  row.append(caption, viewPostsButton());
+  return row;
+}
+
+function canvasTools() {
+  const tools = document.createElement('div');
+  tools.className = 'canvas-tools';
   if (!isClient) {
     const edit = document.createElement('button');
     edit.type = 'button';
@@ -278,6 +288,7 @@ function canvasTools() {
     });
     tools.append(edit);
   }
+  if (!tools.childElementCount) tools.hidden = true;
   return tools;
 }
 
@@ -294,9 +305,9 @@ function renderCard(post, brand) {
   name.textContent = brand?.name || '';
   const handle = document.createElement('p');
   handle.className = 'queue-meta';
-  handle.textContent = `${brand?.handle || ''} · ${NETWORK_LABEL[post.network]} · ${formatWhen(post.scheduledAt)}`;
+  handle.textContent = `${NETWORK_LABEL[post.network]} · ${formatWhen(post.scheduledAt)}`;
   meta.append(name, handle);
-  head.append(avatar, meta);
+  head.append(avatar, meta, viewPostsButton());
   const copy = document.createElement('p');
   copy.className = 'card-copy';
   copy.dataset.testid = 'post-copy';
@@ -329,9 +340,9 @@ function renderEditor(post, brand) {
   name.textContent = brand?.name || '';
   const handle = document.createElement('p');
   handle.className = 'queue-meta';
-  handle.textContent = brand?.handle || '';
+  handle.textContent = `${NETWORK_LABEL[post.network] || post.network} · ${formatWhen(post.scheduledAt)}`;
   meta.append(name, handle);
-  head.append(avatar, meta);
+  head.append(avatar, meta, viewPostsButton());
 
   const area = document.createElement('textarea');
   area.rows = 5;

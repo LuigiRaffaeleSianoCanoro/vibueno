@@ -1,6 +1,6 @@
 import { fingerprintPost } from './fingerprint.mjs';
 
-export const STORAGE_KEY = 'vibueno.approval.demo.v2';
+export const STORAGE_KEY = 'vibueno.approval.demo.v3';
 
 export const AGENCY = {
   id: 'agencia-norte',
@@ -73,7 +73,7 @@ export function samplePosts(now = new Date()) {
       format: 'Reel',
       scheduledAt: shiftIso(now, 1, 19, 0),
       status: 'pendiente',
-      copy: 'Este viernes abrimos la terraza. Reservá tu mesa.',
+      copy: 'Abrimos la terraza al atardecer. Reservá tu mesa.',
       media: '/media/costa-terraza.svg',
       alert: 'La terraza se muestra de noche; confirmá que el montaje ya esté listo.',
       details: 'Reel 9:16 para Instagram. Llamado a reserva de mesa.',
@@ -87,7 +87,7 @@ export function samplePosts(now = new Date()) {
       format: 'Post',
       scheduledAt: shiftIso(now, 1, 21, 0),
       status: 'pendiente',
-      copy: 'Este viernes abrimos la terraza al atardecer. Reservá tu mesa. https://costablu.example/reservas',
+      copy: 'Abrimos la terraza al atardecer. Reservá tu mesa. https://costablu.example/reservas',
       media: '/media/costa-atardecer.svg',
       alert: '',
       details: 'Post de X con enlace de reservas. El enlace cuenta 23 caracteres.',
@@ -115,7 +115,7 @@ export function samplePosts(now = new Date()) {
       format: 'Post',
       scheduledAt: shiftIso(now, 2, 12, 0),
       status: 'cambios_pedidos',
-      copy: 'Brunch de domingo con vista al agua. Mesas desde las 11.',
+      copy: 'Brunch con vista al agua. Mesas desde las 11.',
       media: '/media/costa-brunch.svg',
       alert: 'El horario publicado no coincide con la cocina.',
       details: 'Feed 4:5. Pedido de cambio: corregir el horario.',
@@ -129,12 +129,12 @@ export function samplePosts(now = new Date()) {
       format: 'Reel',
       scheduledAt: shiftIso(now, 3, 20, 30),
       status: 'aprobado',
-      copy: 'Cena frente al mar. Quedan pocas mesas para el sábado.',
+      copy: 'Cena frente al mar. Quedan pocas mesas.',
       media: '/media/costa-cena.svg',
       alert: '',
       details: 'Reel ya aprobado. Si cambia el copy, vuelve a revisión.',
       prompt: 'Reel nocturno de cena en terraza.',
-      internalNotes: 'Sala confirmó el menú del sábado.',
+      internalNotes: 'Sala confirmó el menú de la cena.',
     },
     {
       id: 'cb-x-cierre',
@@ -143,7 +143,7 @@ export function samplePosts(now = new Date()) {
       format: 'Post',
       scheduledAt: shiftIso(now, 3, 18, 0),
       status: 'rechazado',
-      copy: 'Cerramos por lluvia este jueves.',
+      copy: 'Cerramos por lluvia.',
       media: '/media/costa-lluvia.svg',
       alert: '',
       details: 'Aviso de cierre rechazado: el pronóstico cambió.',
@@ -199,7 +199,7 @@ export function samplePosts(now = new Date()) {
       format: 'Post',
       scheduledAt: shiftIso(now, 5, 18, 0),
       status: 'aprobado',
-      copy: 'Taller de cerámica el sábado. Quedan dos lugares.',
+      copy: 'Taller de cerámica. Quedan dos lugares.',
       media: '/media/luma-taller.svg',
       alert: '',
       details: 'Feed de Estudio Luma, ya aprobado.',
@@ -258,7 +258,7 @@ function seedLog(now) {
     {
       id: 'log-cb-cena-2',
       postId: 'cb-ig-cena',
-      action: 'lo mandó a Approval',
+      action: 'lo envió a revisión',
       author: 'Marcos Vidal',
       role: 'Community',
       at: shiftIso(now, -3, 18, 2),

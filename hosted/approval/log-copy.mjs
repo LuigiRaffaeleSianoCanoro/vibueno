@@ -7,7 +7,8 @@ const ACTION_LABELS = {
   'restaurar original': 'restauró el original',
   'aprobación invalidada: el copy cambió': 'La aprobación se anuló porque cambió el copy',
   'generó el post': 'generó el post',
-  'lo mandó a Approval': 'lo mandó a Approval',
+  'lo mandó a Approval': 'lo envió a revisión',
+  'lo envió a revisión': 'lo envió a revisión',
 };
 
 /**

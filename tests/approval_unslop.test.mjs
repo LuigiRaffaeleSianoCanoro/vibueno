@@ -83,6 +83,8 @@ test('mobile agency view keeps edit and queue navigation available', async () =>
   assert.doesNotMatch(css, /\[data-testid='edit-copy'\]\s*\{\s*display:\s*none/);
   assert.match(app, /edit-copy/);
   assert.match(app, /back-to-queue/);
+  assert.match(app, /Ver posts/);
+  assert.doesNotMatch(app, /back\.textContent = 'Para revisar'/);
 });
 
 test('approval sources do not call remote APIs or Worker bindings', async () => {

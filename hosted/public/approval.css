@@ -302,7 +302,7 @@ ui-dialog:not(:defined) ui-dialog-backdrop {
   overflow: auto;
   padding: 1.4rem 1rem 1.2rem;
   color: #fff;
-  background: linear-gradient(transparent, rgba(0, 0, 0, 0.78) 32%, rgba(0, 0, 0, 0.9));
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.78) 0%, rgba(0, 0, 0, 0.42) 48%, rgba(0, 0, 0, 0) 100%);
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
   white-space: pre-wrap;
 }
@@ -355,10 +355,31 @@ ui-dialog:not(:defined) ui-dialog-backdrop {
   background: #d9cbb8;
 }
 
+.canvas-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin-top: 0.55rem;
+}
+
+.canvas-meta .queue-meta {
+  margin: 0;
+}
+
+.card-head .mobile-only,
+.editor-head .mobile-only {
+  margin-left: auto;
+}
+
 .canvas-tools {
   display: flex;
   gap: 0.55rem;
   margin: 0.75rem 0 0.95rem;
+}
+
+.canvas-tools[hidden] {
+  display: none !important;
 }
 
 .editor-card .canvas-tools,

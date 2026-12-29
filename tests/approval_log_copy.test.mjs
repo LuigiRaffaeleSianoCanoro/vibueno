@@ -15,6 +15,9 @@ test('decision log actions render as natural past tense', () => {
     actionLabel('aprobación invalidada: el copy cambió'),
     'La aprobación se anuló porque cambió el copy',
   );
+  assert.equal(actionLabel('lo mandó a Approval'), 'lo envió a revisión');
+  assert.equal(actionLabel('lo envió a revisión'), 'lo envió a revisión');
+
 });
 
 test('fingerprints map to readable version labels', () => {

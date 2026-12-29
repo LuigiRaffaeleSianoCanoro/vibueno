@@ -8,7 +8,7 @@ import {
 } from '../hosted/approval/fingerprint.mjs';
 
 const base = {
-  copy: 'Este viernes abrimos la terraza. Reservá tu mesa.',
+  copy: 'Abrimos la terraza al atardecer. Reservá tu mesa.',
   network: 'instagram',
   scheduledAt: '2026-11-21T19:00:00-03:00',
 };

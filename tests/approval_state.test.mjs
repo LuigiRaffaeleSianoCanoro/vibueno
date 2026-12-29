@@ -122,7 +122,7 @@ test('save and approve stores a new fingerprint and keeps version history', () =
   const state = createSampleState();
   const post = state.posts.find((p) => p.network === 'x' && p.status === 'pendiente');
   const original = post.copy;
-  const edited = 'Este viernes abrimos la terraza al atardecer. Reservá tu mesa. costablu.example/reservas';
+  const edited = 'Abrimos la terraza al atardecer. Reservá tu mesa. costablu.example/reservas';
   assert.ok(countXCharacters(edited) <= 280);
   const next = saveAndApprove(state, {
     postId: post.id,
