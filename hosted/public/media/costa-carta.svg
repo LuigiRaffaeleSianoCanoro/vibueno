@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" role="img" aria-label="Carta de temporada de Costa Blu">
+  <rect width="960" height="640" fill="#efe6d6"/>
+  <rect x="48" y="48" width="864" height="544" rx="18" fill="#f7f1e6" stroke="#d9cbb8"/>
+  <rect x="96" y="120" width="420" height="18" rx="4" fill="#1f5c4a"/>
+  <rect x="96" y="168" width="280" height="12" rx="4" fill="#cfc3b2"/>
+  <rect x="96" y="250" width="360" height="14" rx="4" fill="#d9cbb8"/>
+  <rect x="96" y="310" width="400" height="14" rx="4" fill="#d9cbb8"/>
+  <rect x="96" y="370" width="340" height="14" rx="4" fill="#d9cbb8"/>
+  <circle cx="760" cy="430" r="90" fill="#d7e3d4"/>
+  <circle cx="760" cy="430" r="54" fill="#1f5c4a"/>
+</svg>

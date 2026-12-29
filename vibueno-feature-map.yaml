@@ -15,8 +15,13 @@ routes:
   - id: approval
     path: /approval
     marker: vibueno-approval
-    auth: true
-    status: planned
+    auth: false
+    status: demo
+  - id: review
+    path: /review/costa-blu-demo
+    marker: vibueno-review
+    auth: false
+    status: demo
   - id: planning
     path: /planning
     marker: vibueno-planning
