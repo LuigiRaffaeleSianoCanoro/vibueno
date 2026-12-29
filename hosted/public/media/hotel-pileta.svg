@@ -1,10 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1280" role="img" aria-label="Pileta del Hotel Arena">
   <rect width="720" height="1280" fill="#d7c4a4"/>
-  <rect y="0" width="720" height="420" fill="#8fb4c4"/>
-  <rect x="70" y="480" width="580" height="420" rx="40" fill="#3f8ea3"/>
-  <rect x="110" y="520" width="500" height="340" rx="28" fill="#67b3c4"/>
-  <rect x="0" y="980" width="720" height="300" fill="#c2a57e"/>
-  <rect x="80" y="1020" width="160" height="18" fill="#efe6d4"/>
-  <rect x="480" y="1020" width="160" height="18" fill="#efe6d4"/>
-  <text x="48" y="1180" fill="#2b241c" font-family="Georgia, serif" font-size="42">Hotel Arena</text>
+  <rect y="0" width="720" height="380" fill="#8fb4c4"/>
+  <rect x="70" y="420" width="580" height="400" rx="40" fill="#3f8ea3"/>
+  <rect x="110" y="460" width="500" height="320" rx="28" fill="#67b3c4"/>
+  <rect x="80" y="860" width="160" height="18" fill="#efe6d4"/>
+  <rect x="480" y="860" width="160" height="18" fill="#efe6d4"/>
+  <rect y="960" width="720" height="320" fill="#2c3a40"/>
 </svg>

@@ -71,6 +71,20 @@ test('approval and review shells stay hidden until the client renders', async ()
   assert.match(review, /data-testid="vibueno-review"[^>]*hidden/);
 });
 
+test('queue rows lead with copy and a creative thumbnail', async () => {
+  const app = await readFile(join(ROOT, 'hosted/client/approval-app.js'), 'utf8');
+  assert.match(app, /queue-thumb/);
+  assert.match(app, /copyLead\(post\.copy\)/);
+});
+
+test('mobile agency view keeps edit and queue navigation available', async () => {
+  const css = await readPublic('approval.css');
+  const app = await readFile(join(ROOT, 'hosted/client/approval-app.js'), 'utf8');
+  assert.doesNotMatch(css, /\[data-testid='edit-copy'\]\s*\{\s*display:\s*none/);
+  assert.match(app, /edit-copy/);
+  assert.match(app, /back-to-queue/);
+});
+
 test('approval sources do not call remote APIs or Worker bindings', async () => {
   const worker = await readFile(join(ROOT, 'hosted/worker.js'), 'utf8');
   assert.doesNotMatch(worker, /env\.DB/);

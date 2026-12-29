@@ -4,5 +4,4 @@
   <rect x="500" y="120" width="380" height="180" fill="#1f5c4a"/>
   <rect x="500" y="330" width="180" height="180" fill="#c46a4a"/>
   <rect x="700" y="330" width="180" height="180" fill="#d9c4a6"/>
-  <text x="530" y="220" fill="#f7f1e6" font-family="Georgia, serif" font-size="36">Luma</text>
 </svg>

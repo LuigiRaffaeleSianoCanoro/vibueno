@@ -4,7 +4,6 @@ import '@ui-sdk/web/menu';
 import '@ui-sdk/web/field';
 import '@ui-sdk/web/textarea';
 
-import { escapeHtml } from '../approval/escape.mjs';
 import { countXCharacters, X_CHAR_LIMIT } from '../approval/fingerprint.mjs';
 import {
   AGENCY_ACTOR,
@@ -24,6 +23,7 @@ import {
   saveCopy,
 } from '../approval/state.mjs';
 import { REVIEW_TOKENS, reviewPayloadForToken } from '../approval/review.mjs';
+import { actionLabel, versionIndexForPost, versionLabel } from '../approval/log-copy.mjs';
 
 const NETWORK_LABEL = { instagram: 'Instagram', x: 'X', linkedin: 'LinkedIn' };
 
@@ -152,18 +152,32 @@ function renderBrandList() {
   }
 }
 
+function copyLead(copy) {
+  const text = String(copy || '').replace(/\s+/g, ' ').trim();
+  return text.length > 52 ? `${text.slice(0, 51)}…` : text;
+}
+
 function rowButton(post) {
-  const brand = brandById(post.brandId);
   const button = document.createElement('button');
   button.type = 'button';
   button.className = `queue-row${post.id === selectedId ? ' is-active' : ''}`;
   button.dataset.postId = post.id;
   button.dataset.testid = 'queue-row';
-  button.innerHTML = `
-    <span class="avatar">${escapeHtml(initials(brand?.name))}</span>
-    <span class="queue-meta"><strong>${escapeHtml(brand?.handle || '')}</strong>${escapeHtml(NETWORK_LABEL[post.network] || post.network)} · ${escapeHtml(formatWhen(post.scheduledAt))}</span>
-    <span aria-hidden="true">›</span>
-  `;
+  const thumb = document.createElement('img');
+  thumb.className = 'queue-thumb';
+  thumb.src = post.media;
+  thumb.alt = '';
+  const meta = document.createElement('span');
+  meta.className = 'queue-meta';
+  const lead = document.createElement('strong');
+  lead.textContent = copyLead(post.copy);
+  const when = document.createElement('span');
+  when.textContent = `${NETWORK_LABEL[post.network] || post.network} · ${formatWhen(post.scheduledAt)}`;
+  meta.append(lead, when);
+  const chevron = document.createElement('span');
+  chevron.setAttribute('aria-hidden', 'true');
+  chevron.textContent = '›';
+  button.append(thumb, meta, chevron);
   button.addEventListener('click', () => {
     selectedId = post.id;
     editing = false;
@@ -234,20 +248,37 @@ function renderPhone(post, brand) {
   caption.textContent = `${brand?.name || ''} · ${NETWORK_LABEL[post.network]}`;
   const wrap = document.createElement('div');
   wrap.append(phone, caption);
+  wrap.append(canvasTools());
+  return wrap;
+}
+
+function canvasTools() {
+  const tools = document.createElement('div');
+  tools.className = 'canvas-tools';
+  const back = document.createElement('button');
+  back.type = 'button';
+  back.className = 'btn mobile-only';
+  back.dataset.testid = 'back-to-queue';
+  back.textContent = 'Para revisar';
+  back.addEventListener('click', () => {
+    mobilePane = 'queue';
+    editing = false;
+    render();
+  });
+  tools.append(back);
   if (!isClient) {
     const edit = document.createElement('button');
     edit.type = 'button';
     edit.className = 'btn';
     edit.dataset.testid = 'edit-copy';
     edit.textContent = 'Editar copy';
-    edit.style.marginTop = '0.75rem';
     edit.addEventListener('click', () => {
       editing = true;
       render();
     });
-    wrap.append(edit);
+    tools.append(edit);
   }
-  return wrap;
+  return tools;
 }
 
 function renderCard(post, brand) {
@@ -280,20 +311,7 @@ function renderCard(post, brand) {
   const media = document.createElement('div');
   media.className = 'card-media';
   media.append(mediaImg(post));
-  card.append(head, copy, media);
-  if (!isClient) {
-    const edit = document.createElement('button');
-    edit.type = 'button';
-    edit.className = 'btn';
-    edit.dataset.testid = 'edit-copy';
-    edit.textContent = 'Editar copy';
-    edit.style.margin = '0 0.95rem 0.95rem';
-    edit.addEventListener('click', () => {
-      editing = true;
-      render();
-    });
-    card.append(edit);
-  }
+  card.append(head, copy, media, canvasTools());
   return card;
 }
 
@@ -456,9 +474,31 @@ function renderCanvas() {
 
 function renderHistory() {
   const list = document.querySelector('[data-history]');
+  const identity = document.querySelector('[data-history-post]');
   if (!list) return;
   list.replaceChildren();
   const post = currentPost();
+  if (identity) {
+    identity.replaceChildren();
+    if (post) {
+      identity.hidden = false;
+      const thumb = document.createElement('img');
+      thumb.src = post.media;
+      thumb.alt = '';
+      const meta = document.createElement('div');
+      const title = document.createElement('strong');
+      title.textContent = copyLead(post.copy);
+      const when = document.createElement('p');
+      when.className = 'queue-meta';
+      when.textContent = `${NETWORK_LABEL[post.network] || post.network} · ${formatWhen(post.scheduledAt)}`;
+      meta.append(title, when);
+      identity.append(thumb, meta);
+    } else {
+      identity.hidden = true;
+    }
+  }
+  const sourcePost = post ? state.posts.find((item) => item.id === post.id) || post : null;
+  const versions = versionIndexForPost(sourcePost, state.log, post?.id || '');
   const entries = state.log
     .filter((entry) => (post ? entry.postId === post.id : visiblePosts().some((item) => item.id === entry.postId)))
     .slice()
@@ -470,13 +510,15 @@ function renderHistory() {
     const title = document.createElement('strong');
     title.textContent = `${entry.author} · ${entry.role}`;
     const action = document.createElement('div');
-    action.textContent = entry.comment ? `${entry.action}: ${entry.comment}` : entry.action;
+    const label = actionLabel(entry.action);
+    action.textContent = entry.comment ? `${label}: ${entry.comment}` : label;
     item.append(time, title, action);
-    if (entry.fingerprint) {
+    const version = !isClient && entry.fingerprint ? versionLabel(versions, entry.fingerprint) : '';
+    if (version) {
       const fingerprint = document.createElement('div');
       fingerprint.className = 'queue-meta';
       fingerprint.dataset.testid = 'log-fingerprint';
-      fingerprint.textContent = entry.fingerprint;
+      fingerprint.textContent = version;
       item.append(fingerprint);
     }
     list.append(item);

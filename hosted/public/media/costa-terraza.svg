@@ -15,32 +15,24 @@
     </linearGradient>
   </defs>
   <rect width="720" height="1280" fill="url(#sky)"/>
-  <circle cx="538" cy="268" r="86" fill="#f8ddb0"/>
-  <path d="M0 470 C 160 430, 280 500, 420 460 S 640 430, 720 470 L720 760 L0 760 Z" fill="url(#sea)"/>
-  <path d="M0 468 C 140 448, 260 492, 400 468 S 620 444, 720 470" fill="none" stroke="#d5e4ea" stroke-width="6" opacity=".45"/>
-  <rect y="742" width="720" height="538" fill="url(#wood)"/>
-  <g stroke="#a67c52" stroke-width="6" opacity=".28">
-    <path d="M0 820 H720"/><path d="M0 900 H720"/><path d="M0 980 H720"/><path d="M0 1060 H720"/><path d="M0 1140 H720"/>
-  </g>
-  <rect x="0" y="742" width="720" height="18" fill="#d9c09a"/>
-  <rect x="36" y="318" width="22" height="430" fill="#f0e6d6"/>
-  <rect x="662" y="318" width="22" height="430" fill="#f0e6d6"/>
-  <rect x="36" y="318" width="648" height="18" fill="#eadcc8"/>
-  <path d="M58 352 H662" stroke="#f3e0ae" stroke-width="3"/>
+  <circle cx="538" cy="248" r="86" fill="#f8ddb0"/>
+  <path d="M0 430 C 160 390, 280 460, 420 420 S 640 390, 720 430 L720 700 L0 700 Z" fill="url(#sea)"/>
+  <path d="M0 428 C 140 408, 260 452, 400 428 S 620 404, 720 430" fill="none" stroke="#d5e4ea" stroke-width="6" opacity=".45"/>
+  <rect y="682" width="720" height="278" fill="url(#wood)"/>
+  <rect x="0" y="682" width="720" height="18" fill="#d9c09a"/>
+  <rect x="36" y="298" width="22" height="390" fill="#f0e6d6"/>
+  <rect x="662" y="298" width="22" height="390" fill="#f0e6d6"/>
+  <rect x="36" y="298" width="648" height="18" fill="#eadcc8"/>
+  <path d="M58 332 H662" stroke="#f3e0ae" stroke-width="3"/>
   <g fill="#f7e7b0">
-    <circle cx="130" cy="368" r="6"/><circle cx="220" cy="368" r="6"/><circle cx="310" cy="368" r="6"/>
-    <circle cx="400" cy="368" r="6"/><circle cx="490" cy="368" r="6"/><circle cx="580" cy="368" r="6"/>
+    <circle cx="130" cy="348" r="6"/><circle cx="220" cy="348" r="6"/><circle cx="310" cy="348" r="6"/>
+    <circle cx="400" cy="348" r="6"/><circle cx="490" cy="348" r="6"/><circle cx="580" cy="348" r="6"/>
   </g>
-  <rect x="78" y="790" width="250" height="16" rx="3" fill="#e6d0b0"/>
-  <rect x="96" y="806" width="16" height="92" fill="#7d5c3d"/>
-  <rect x="294" y="806" width="16" height="92" fill="#7d5c3d"/>
-  <rect x="400" y="802" width="230" height="16" rx="3" fill="#e6d0b0"/>
-  <rect x="418" y="818" width="16" height="88" fill="#7d5c3d"/>
-  <rect x="596" y="818" width="16" height="88" fill="#7d5c3d"/>
-  <rect x="126" y="742" width="78" height="50" rx="8" fill="#f4eee4"/>
-  <rect x="448" y="754" width="78" height="50" rx="8" fill="#f4eee4"/>
-  <ellipse cx="168" cy="980" rx="78" ry="24" fill="#6a875e"/>
-  <rect x="156" y="918" width="22" height="70" rx="6" fill="#4d6846"/>
-  <ellipse cx="560" cy="1010" rx="70" ry="22" fill="#6a875e"/>
-  <rect x="550" y="952" width="20" height="64" rx="6" fill="#4d6846"/>
+  <rect x="78" y="730" width="250" height="16" rx="3" fill="#e6d0b0"/>
+  <rect x="96" y="746" width="16" height="92" fill="#7d5c3d"/>
+  <rect x="294" y="746" width="16" height="92" fill="#7d5c3d"/>
+  <rect x="400" y="742" width="230" height="16" rx="3" fill="#e6d0b0"/>
+  <rect x="418" y="758" width="16" height="88" fill="#7d5c3d"/>
+  <rect x="596" y="758" width="16" height="88" fill="#7d5c3d"/>
+  <rect y="960" width="720" height="320" fill="#2a2118"/>
 </svg>

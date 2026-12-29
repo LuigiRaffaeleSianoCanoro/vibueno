@@ -28,7 +28,13 @@ export function reviewPayloadForToken(state, token) {
   const brand = (state.brands || BRANDS).find((item) => item.id === brandId) || null;
   const posts = state.posts.filter((post) => post.brandId === brandId).map(clientVisiblePost);
   const ids = new Set(posts.map((post) => post.id));
-  const log = state.log.filter((entry) => ids.has(entry.postId));
+  const log = state.log
+    .filter((entry) => ids.has(entry.postId))
+    .map((entry) => {
+      const visible = { ...entry };
+      delete visible.fingerprint;
+      return visible;
+    });
   return {
     ok: true,
     agency: { ...(state.agency || AGENCY) },
